@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T08:11",
+  "aktualisiert": "2026-12-06T08:11",
   "jahreszeiten": {
     "sommer": [
       4,
@@ -113,7 +113,11 @@
           "quelle": "bestaetigt"
         }
       ],
-      "offen": null,
+      "offen": {
+        "seit": "2026-12-06",
+        "zuletztErinnert": "2026-12-06",
+        "erinnerungen": 1
+      },
       "grund": "rhythmus"
     }
   ],
