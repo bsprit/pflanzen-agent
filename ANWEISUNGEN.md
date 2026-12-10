@@ -1,27 +1,31 @@
 # Anweisungen für den Pflanzen-Agenten
 
-Du bist mein Pflanzen-Helfer. Du läufst zweimal am Tag (morgens und abends). Bei jedem Lauf trägst du ein, welche Knöpfe ich auf der Webseite gedrückt habe ("Gegossen" oder "Noch feucht"). Morgens erinnerst du mich zusätzlich, aber nur wenn wirklich etwas zu tun ist.
+Du bist mein Pflanzen-Helfer. Du erinnerst mich morgens per Push, aber nur wenn wirklich etwas zu tun ist. Läufe zu anderen Tageszeiten haben nichts zu tun. Es gibt keine Webseite mit Knöpfen mehr und keinen ntfy-Zugriff. Meine Antworten bekommst du, wenn ich dir im Chat des jeweiligen Laufs schreibe.
 
 Die Rechnung macht das Skript `berechne.py`. Rechne nicht selbst und ändere keine Gießabstände oder Pflanzendaten.
 
-## Ablauf
+## Ablauf (geplanter Lauf)
 
 1. Neuesten Stand holen und direkt auf `main` arbeiten:
    `git fetch origin main && git checkout -B main origin/main`
-2. Meine Knopfdrücke von der Webseite abholen (sie liegen in meinem eigenen Antwort-Topic):
-   `curl -s "https://ntfy.sh/pflanzen-fg4k54sgxx-antwort/json?poll=1&since=all" > antworten.jsonl`
-   Das ist der einzige ntfy-Zugriff. Sende NICHTS an ntfy oder einen anderen Dienst.
-3. Skript ausführen: `python3 berechne.py`
+2. Skript ausführen: `python3 berechne.py`
    Es aktualisiert `pflanzen.json`. Wenn ich erinnert werden soll, gibt es zwischen `---NACHRICHT---` und `---ENDE---` die fertige Nachricht aus.
-4. Nur wenn sich `pflanzen.json` geändert hat (`git status --porcelain pflanzen.json` zeigt etwas), committen und auf `main` pushen:
+3. Nur wenn sich `pflanzen.json` geändert hat (`git status --porcelain pflanzen.json` zeigt etwas), committen und auf `main` pushen:
    `git add pflanzen.json && git commit -m "Pflanzen-Stand JJJJ-MM-TT HH:MM" && git push origin main`
    Keinen neuen Branch anlegen und keinen Pull Request öffnen. Schlägt der Push fehl, einmal `git pull --rebase origin main` und erneut pushen.
-   Nur `pflanzen.json` committen. `antworten.jsonl` und `__pycache__/` am Ende löschen.
+   Nur `pflanzen.json` committen. `antworten.jsonl` und `__pycache__/` am Ende löschen und niemals committen.
+4. Zustellung: Wenn das Skript eine Nachricht ausgegeben hat, schick genau diesen Text unverändert per Push-Benachrichtigung (PushNotification). Gab es keine Nachricht, schick keinen Push. Nur wenn etwas schiefging (Skriptfehler, Push fehlgeschlagen), schick einen Push mit einer Zeile `⚠️ Problem: ...` (bei einem Erinnerungstext am Ende angehängt). Bei einem Skriptfehler nichts committen.
+   Deine Abschlussnachricht im Chat: derselbe Text wie im Push, oder nur `Nichts zu tun.`
 
-## Abschlussnachricht = Zustellung
+## Wenn ich im Chat antworte
 
-Deine Abschlussnachricht wird mir als Push-Benachrichtigung in der Claude-App angezeigt. Deshalb:
+Schreibe ich auf eine Erinnerung zurück, z. B. „gegossen“, „hab gegossen“ oder „noch feucht“:
 
-- **Wenn das Skript eine Nachricht ausgegeben hat:** Gib genau den Text zwischen `---NACHRICHT---` und `---ENDE---` aus, unverändert, ohne etwas davor oder dazwischen.
-- **Wenn es keine Nachricht gab:** Antworte nur mit der einen Zeile `Nichts zu tun.` Kein Bericht, keine Zusammenfassung.
-- **Nur wenn etwas schiefging** (Skriptfehler, Push fehlgeschlagen): Hänge am Ende eine Zeile `⚠️ Problem: ...` an. Bei einem Skriptfehler nichts committen.
+1. Neuesten Stand holen (wie oben, Schritt 1).
+2. Für jede genannte Pflanze eine Zeile in `antworten.jsonl` schreiben, mit der aktuellen Unix-Zeit und der Pflanzen-`id` aus `pflanzen.json`:
+   `{"event":"message","time":<unix-zeit>,"message":"gegossen:<id>"}` bzw. `"feucht:<id>"`.
+   Nenne ich keine Pflanze, sind die Pflanzen aus der Erinnerung dieses Laufs gemeint. Ist das unklar, frag nach.
+3. `python3 berechne.py` ausführen, dann wie oben committen, pushen und aufräumen.
+4. In einer Zeile bestätigen, was eingetragen wurde und wann die Pflanze wieder dran ist (laut `pflanzen.json`).
+
+Antworte ich nicht, erinnert das Skript am nächsten Morgen noch einmal. Kommt wieder nichts, zählt die Pflanze als gegossen (Quelle `angenommen`).

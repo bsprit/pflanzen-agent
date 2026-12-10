@@ -3,8 +3,10 @@
 
 Aufruf: python3 berechne.py [--morgen]
 
-Liest pflanzen.json und, falls vorhanden, antworten.jsonl: die Knopfdrücke
-"Gegossen" und "Noch feucht" von der Webseite (über das ntfy-Antwort-Topic). Schreibt
+Liest pflanzen.json und, falls vorhanden, antworten.jsonl: die Antworten
+"gegossen" und "noch feucht", die ich dem Agenten im Chat zur Erinnerung schreibe
+(der Agent trägt sie als Zeile {"event":"message","time":...,"message":"gegossen:<id>"}
+ein). Schreibt
 pflanzen.json zurück und gibt am Ende die fertige Push-Nachricht aus
 (zwischen den Zeilen ---NACHRICHT--- und ---ENDE---), falls erinnert wird.
 
@@ -134,7 +136,7 @@ def nachricht(erinnern):
         if p["offen"]["erinnerungen"] > 1:
             zeilen.append("Zweite Erinnerung. Ohne Antwort zähle ich sie morgen als gegossen.")
         zeilen.append("")
-    zeilen.append(f"Erledigt? Auf der Seite abhaken: {SEITE}")
+    zeilen.append("Erledigt? Antworte hier mit „gegossen“ oder „noch feucht“.")
     return "\n".join(zeilen)
 
 

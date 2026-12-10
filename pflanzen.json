@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-07T08:13",
+  "aktualisiert": "2026-12-10T08:14",
   "jahreszeiten": {
     "sommer": [
       4,
@@ -42,9 +42,9 @@
         "Einmal pro Woche um eine Vierteldrehung drehen, sonst wächst sie schief zum Licht.",
         "Im Winter kaum wachsen lassen: kein Dünger von November bis Februar."
       ],
-      "zuletztGegossen": "2026-11-24",
+      "zuletztGegossen": "2026-12-10",
       "zuletztGegossenQuelle": "bestaetigt",
-      "naechstesGiessen": "2026-12-09",
+      "naechstesGiessen": "2026-12-25",
       "verlauf": [
         {
           "datum": "2026-10-24",
@@ -65,6 +65,10 @@
         },
         {
           "datum": "2026-11-24",
+          "quelle": "bestaetigt"
+        },
+        {
+          "datum": "2026-12-10",
           "quelle": "bestaetigt"
         }
       ],
@@ -92,9 +96,9 @@
         "Warm halten (über 18 °C), keine kalte Zugluft. Trockene Heizungsluft mag sie nicht: ab und zu besprühen oder eine Schale Wasser daneben.",
         "Im Winter kann sie ein, zwei alte Blätter verlieren. Das ist normal. Dann noch sparsamer gießen."
       ],
-      "zuletztGegossen": "2026-11-24",
-      "zuletztGegossenQuelle": "bestaetigt",
-      "naechstesGiessen": "2026-12-06",
+      "zuletztGegossen": "2026-12-07",
+      "zuletztGegossenQuelle": "angenommen",
+      "naechstesGiessen": "2026-12-19",
       "verlauf": [
         {
           "datum": "2026-10-24",
@@ -111,15 +115,15 @@
         {
           "datum": "2026-11-24",
           "quelle": "bestaetigt"
+        },
+        {
+          "datum": "2026-12-07",
+          "quelle": "angenommen"
         }
       ],
-      "offen": {
-        "seit": "2026-12-06",
-        "zuletztErinnert": "2026-12-07",
-        "erinnerungen": 2
-      },
+      "offen": null,
       "grund": "rhythmus"
     }
   ],
-  "letzteAntwort": 1795507278
+  "letzteAntwort": 1796886890
 }
