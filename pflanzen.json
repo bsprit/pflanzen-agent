@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-20T08:12",
+  "aktualisiert": "2026-12-21T08:12",
   "jahreszeiten": {
     "sommer": [
       4,
@@ -96,9 +96,9 @@
         "Warm halten (über 18 °C), keine kalte Zugluft. Trockene Heizungsluft mag sie nicht: ab und zu besprühen oder eine Schale Wasser daneben.",
         "Im Winter kann sie ein, zwei alte Blätter verlieren. Das ist normal. Dann noch sparsamer gießen."
       ],
-      "zuletztGegossen": "2026-12-07",
+      "zuletztGegossen": "2026-12-20",
       "zuletztGegossenQuelle": "angenommen",
-      "naechstesGiessen": "2026-12-19",
+      "naechstesGiessen": "2027-01-01",
       "verlauf": [
         {
           "datum": "2026-10-24",
@@ -119,13 +119,13 @@
         {
           "datum": "2026-12-07",
           "quelle": "angenommen"
+        },
+        {
+          "datum": "2026-12-20",
+          "quelle": "angenommen"
         }
       ],
-      "offen": {
-        "seit": "2026-12-19",
-        "zuletztErinnert": "2026-12-20",
-        "erinnerungen": 2
-      },
+      "offen": null,
       "grund": "rhythmus"
     }
   ],
