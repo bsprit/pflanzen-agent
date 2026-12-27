@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-26T08:12",
+  "aktualisiert": "2026-12-27T08:12",
   "jahreszeiten": {
     "sommer": [
       4,
@@ -42,9 +42,9 @@
         "Einmal pro Woche um eine Vierteldrehung drehen, sonst wächst sie schief zum Licht.",
         "Im Winter kaum wachsen lassen: kein Dünger von November bis Februar."
       ],
-      "zuletztGegossen": "2026-12-10",
-      "zuletztGegossenQuelle": "bestaetigt",
-      "naechstesGiessen": "2026-12-25",
+      "zuletztGegossen": "2026-12-26",
+      "zuletztGegossenQuelle": "angenommen",
+      "naechstesGiessen": "2027-01-10",
       "verlauf": [
         {
           "datum": "2026-10-24",
@@ -70,13 +70,13 @@
         {
           "datum": "2026-12-10",
           "quelle": "bestaetigt"
+        },
+        {
+          "datum": "2026-12-26",
+          "quelle": "angenommen"
         }
       ],
-      "offen": {
-        "seit": "2026-12-25",
-        "zuletztErinnert": "2026-12-26",
-        "erinnerungen": 2
-      },
+      "offen": null,
       "grund": "rhythmus"
     },
     {
