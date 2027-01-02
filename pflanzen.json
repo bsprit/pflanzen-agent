@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2027-01-01T08:12",
+  "aktualisiert": "2027-01-02T08:12",
   "jahreszeiten": {
     "sommer": [
       4,
@@ -131,8 +131,8 @@
       ],
       "offen": {
         "seit": "2027-01-01",
-        "zuletztErinnert": "2027-01-01",
-        "erinnerungen": 1
+        "zuletztErinnert": "2027-01-02",
+        "erinnerungen": 2
       },
       "grund": "rhythmus"
     }
